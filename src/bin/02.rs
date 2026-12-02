@@ -12,55 +12,21 @@ enum Waypoints {
 
 impl Waypoints {
     fn distance(&self, other: &Waypoints) -> u64 {
+        let lhs = Into::<u64>::into(self);
+        let rhs = Into::<u64>::into(other);
+        ((rhs + (5 - lhs)) % 6) + 1
+    }
+}
+
+impl Into<u64> for &Waypoints {
+    fn into(self) -> u64 {
         match self {
-            Waypoints::Red => match other {
-                Waypoints::Red => 6,
-                Waypoints::Orange => 1,
-                Waypoints::Yellow => 2,
-                Waypoints::Green => 3,
-                Waypoints::Blue => 4,
-                Waypoints::Violet => 5,
-            },
-            Waypoints::Orange => match other {
-                Waypoints::Red => 5,
-                Waypoints::Orange => 6,
-                Waypoints::Yellow => 1,
-                Waypoints::Green => 2,
-                Waypoints::Blue => 3,
-                Waypoints::Violet => 4,
-            },
-            Waypoints::Yellow => match other {
-                Waypoints::Red => 4,
-                Waypoints::Orange => 5,
-                Waypoints::Yellow => 6,
-                Waypoints::Green => 1,
-                Waypoints::Blue => 2,
-                Waypoints::Violet => 3,
-            },
-            Waypoints::Green => match other {
-                Waypoints::Red => 3,
-                Waypoints::Orange => 4,
-                Waypoints::Yellow => 5,
-                Waypoints::Green => 6,
-                Waypoints::Blue => 1,
-                Waypoints::Violet => 2,
-            },
-            Waypoints::Blue => match other {
-                Waypoints::Red => 2,
-                Waypoints::Orange => 3,
-                Waypoints::Yellow => 4,
-                Waypoints::Green => 5,
-                Waypoints::Blue => 6,
-                Waypoints::Violet => 1,
-            },
-            Waypoints::Violet => match other {
-                Waypoints::Red => 1,
-                Waypoints::Orange => 2,
-                Waypoints::Yellow => 3,
-                Waypoints::Green => 4,
-                Waypoints::Blue => 5,
-                Waypoints::Violet => 6,
-            },
+            Waypoints::Red => 0,
+            Waypoints::Orange => 1,
+            Waypoints::Yellow => 2,
+            Waypoints::Green => 3,
+            Waypoints::Blue => 4,
+            Waypoints::Violet => 5,
         }
     }
 }
